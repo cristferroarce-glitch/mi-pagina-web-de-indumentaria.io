@@ -1,0 +1,325 @@
+/* ==========================================================================
+   FASHION STYLES - CONFIGURACIÓN Y VARIABLES
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Paleta de Colores */
+    --clr-primary: #ffc107;
+    --clr-primary-hover: #e0a800;
+    --clr-dark: #111111;
+    --clr-dark-light: #222222;
+    --clr-body: #222222;
+    --clr-bg: #f8f9fa;
+    --clr-text-light: #dddddd;
+    --clr-white: #ffffff;
+    
+    /* Gradientes */
+    --grad-hero: linear-gradient(135deg, #111, #222, #333);
+    --grad-promo: linear-gradient(90deg, #ffc107, #ff9800);
+    
+    /* Animaciones y Efectos */
+    --transition-fast: 0.3s ease;
+    --transition-normal: 0.4s ease;
+    --shadow-sm: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --shadow-md: 0 20px 35px rgba(0, 0, 0, 0.15);
+    
+    /* Bordes */
+    --radius-lg: 15px;
+    --radius-pill: 30px;
+}
+
+/* Reset Global */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--clr-bg);
+    color: var(--clr-body);
+    font-family: 'Poppins', sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block; /* Evita espacios vacíos debajo de las imágenes */
+}
+
+/* Utility Classes de soporte */
+.shadow {
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+
+.navbar {
+    transition: var(--transition-normal);
+}
+
+.navbar-brand {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: var(--clr-white) !important; /* Mantenido temporalmente si usas Bootstrap */
+    margin: 0 8px;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.nav-link:hover {
+    color: var(--clr-primary) !important;
+}
+
+.badge {
+    font-size: 12px;
+}
+
+/* ==========================================================================
+   HERO SECTION (Fusionado y Corregido)
+   ========================================================================== */
+
+.hero {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("../img/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+}
+
+/* Si prefieres usar el fondo plano oscuro original de tu primer bloque: */
+.hero-dark-bg {
+    background: var(--grad-hero);
+}
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: 800;
+    color: var(--clr-white);
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--clr-text-light);
+}
+
+.hero img {
+    animation: flotar 4s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ==========================================================================
+   COMPONENTES: BOTONES Y TÍTULOS
+   ========================================================================== */
+
+h2 {
+    font-weight: 700;
+    color: var(--clr-dark);
+}
+
+.btn {
+    transition: var(--transition-fast);
+}
+
+.btn-warning {
+    background: var(--clr-primary);
+    border: none;
+}
+
+.btn-warning:hover {
+    background: var(--clr-primary-hover);
+    transform: scale(1.05);
+}
+
+.btn-dark:hover {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   TARJETAS BASE (Estructura Limpia)
+   ========================================================================== */
+
+.card {
+    border: none;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    transition: var(--transition-normal);
+}
+
+.card img {
+    width: 100%;
+    object-fit: cover;
+    transition: 0.5s ease;
+}
+
+.card-body {
+    text-align: center;
+    padding: 1.5rem;
+}
+
+.card-body h5 {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.card-body p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.card button {
+    border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   PRODUCTOS Y CATEGORÍAS (Efectos específicos sin duplicar)
+   ========================================================================== */
+
+/* Bloque Producto */
+.producto:hover {
+    transform: scale(1.03) translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.producto img {
+    height: 300px;
+}
+
+/* Bloque Categoría */
+.categoria {
+    text-align: center;
+}
+
+.categoria:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-md);
+}
+
+.categoria img {
+    height: 250px;
+}
+
+.categoria:hover img,
+.producto:hover img {
+    transform: scale(1.06);
+}
+
+/* ==========================================================================
+   PROMOCIÓN
+   ========================================================================== */
+
+.promocion {
+    background: var(--grad-promo) !important;
+    color: var(--clr-dark);
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.promocion h2 {
+    font-size: 45px;
+    font-weight: 700;
+    color: var(--clr-dark);
+}
+
+/* ==========================================================================
+   FOOTER (Unificado)
+   ========================================================================== */
+
+footer {
+    background: var(--clr-dark);
+    color: var(--clr-white);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h4 {
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: var(--clr-text-light);
+}
+
+footer i {
+    margin: 10px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+footer i:hover {
+    color: var(--clr-primary);
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (Media Queries Ordenados)
+   ========================================================================== */
+
+@media (max-width: 991px) {
+    .hero {
+        text-align: center;
+        padding: 60px 0;
+    }
+    
+    .hero h1 {
+        font-size: 42px;
+    }
+    
+    .hero img {
+        margin-top: 30px;
+        width: 70%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 24px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .promocion h2 {
+        font-size: 32px;
+    }
+
+    .producto img, 
+    .card img {
+        height: 240px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .card, .producto, .categoria {
+        margin-bottom: 24px;
+    }
+}
